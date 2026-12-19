@@ -539,11 +539,20 @@
         /* ====== v4: Highlights on Research page ====== */
         .subhead { font-family:'Playfair Display',Georgia,'Songti SC',serif; font-weight:700; font-size:1.5rem; color:var(--primary-color); margin:0 0 18px; }
         .showcase-carousel-wrapper .carousel-inner { height:clamp(240px,44vw,440px); }
+
+        /* ---- Language switch ---- */
+        .lang-toggle { display:inline-flex; padding:0; border:1px solid #cbd5e1; border-radius:999px; background:#fff; overflow:hidden; font-size:.85rem; font-weight:600; line-height:1; cursor:pointer; }
+        .lang-toggle span { padding:7px 12px; color:#64748b; transition:background var(--transition-speed) ease, color var(--transition-speed) ease; }
+        .lang-toggle[data-lang="en"] [data-l="en"], .lang-toggle[data-lang="zh"] [data-l="zh"] { background:var(--accent-color); color:#fff; }
+        .lang-toggle:focus-visible { outline:2px solid var(--accent-color); outline-offset:2px; }
+        html[lang="zh-CN"] body { font-family:'DM Sans','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif; }
+        html[lang="zh-CN"] .navbar-brand, html[lang="zh-CN"] .section-title, html[lang="zh-CN"] .bio-title { font-family:'Playfair Display','Songti SC','Noto Serif SC','SimSun',serif; }
+        html[lang="zh-CN"] p { line-height:1.85; }
     </style>
 </head>
 <body>
 
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a data-i18n="skip" class="skip-link" href="#main">Skip to content</a>
     <nav class="navbar navbar-expand-lg navbar-light sticky-top" aria-label="Main navigation">
         <div class="container">
             <a class="navbar-brand" href="#about">
@@ -552,16 +561,21 @@
                 <img src="logowhite.jpg" alt="Xplore-energy Lab logo" class="navbar-logo">
                 <span class="ms-1 brand-text">Xplore-energy Lab</span>
             </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <div class="lang-switch ms-auto ms-lg-3 me-2 me-lg-0 order-lg-last">
+                <button id="langToggle" type="button" class="lang-toggle" data-lang="en" aria-label="Switch language / 切换语言" title="English / 中文">
+                    <span data-l="en">EN</span><span data-l="zh">中文</span>
+                </button>
+            </div>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation" data-i18n-aria="aria.toggle">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto align-items-lg-center">
-                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#news">News</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#projects">Research</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#publications">Publications</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#team">Team</a></li>
+                    <li class="nav-item"><a data-i18n="nav.about" class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a data-i18n="nav.news" class="nav-link" href="#news">News</a></li>
+                    <li class="nav-item"><a data-i18n="nav.projects" class="nav-link" href="#projects">Research</a></li>
+                    <li class="nav-item"><a data-i18n="nav.publications" class="nav-link" href="#publications">Publications</a></li>
+                    <li class="nav-item"><a data-i18n="nav.team" class="nav-link" href="#team">Team</a></li>
                 </ul>
             </div>
         </div>
@@ -576,42 +590,42 @@
                         <img src="profile.jpg" class="rounded-circle profile-img" alt="Liguang Wang Profile Photo">
                     </div>
                     <div class="d-flex justify-content-center gap-2">
-                        <a href="mailto:wanglg@zju.edu.cn" class="btn btn-sm social-btn"><i class="fa-regular fa-envelope me-1"></i> Email</a>
-                        <a href="https://scholar.google.com/citations?user=iT0dJ5MAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" class="btn btn-sm social-btn"><i class="fa-solid fa-graduation-cap me-1"></i> Scholar</a>
-                        <a href="https://person.zju.edu.cn/wanglg" target="_blank" rel="noopener noreferrer" class="btn btn-sm social-btn"><i class="fa-solid fa-house me-1"></i> Home</a>
+                        <a href="mailto:wanglg@zju.edu.cn" class="btn btn-sm social-btn"><i class="fa-regular fa-envelope me-1"></i> <span data-i18n="btn.email">Email</span></a>
+                        <a href="https://scholar.google.com/citations?user=iT0dJ5MAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" class="btn btn-sm social-btn"><i class="fa-solid fa-graduation-cap me-1"></i> <span data-i18n="btn.scholar">Scholar</span></a>
+                        <a href="https://person.zju.edu.cn/wanglg" target="_blank" rel="noopener noreferrer" class="btn btn-sm social-btn"><i class="fa-solid fa-house me-1"></i> <span data-i18n="btn.home">Home</span></a>
                     </div>
                 </div>
                 <div class="col-lg-8">
-                    <span class="text-uppercase fw-bold text-muted small" style="letter-spacing:.12em">Zhejiang University</span>
-                    <h1 class="bio-title mb-3">Liguang Wang (王利光)</h1>
-                    <p class="lead text-muted mb-4">Ph.D. • Professor • Battery materials &amp; Synchrotron techniques</p>
+                    <span data-i18n="about.univ" class="text-uppercase fw-bold text-muted small" style="letter-spacing:.12em">Zhejiang University</span>
+                    <h1 data-i18n="about.name" class="bio-title mb-3">Liguang Wang (王利光)</h1>
+                    <p data-i18n="about.lead" class="lead text-muted mb-4">Ph.D. • Professor • Battery materials &amp; Synchrotron techniques</p>
                     <div class="mb-4" aria-label="Research keywords">
-                        <span class="chip">Imaging techniques (2D/3D TXM-XANES, CT, BCDI)</span><span class="chip">Diffraction &amp; Spectroscopy</span><span class="chip">Cathodes</span><span class="chip">Solid-state batteries</span><span class="chip">Machine learning</span>
+                        <span data-i18n="chip.1" class="chip">Imaging techniques (2D/3D TXM-XANES, CT, BCDI)</span><span data-i18n="chip.2" class="chip">Diffraction &amp; Spectroscopy</span><span data-i18n="chip.3" class="chip">Cathodes</span><span data-i18n="chip.4" class="chip">Solid-state batteries</span><span data-i18n="chip.5" class="chip">Machine learning</span>
                     </div>
                     <p class="mb-3">
-                        <strong>Welcome to our research group! </strong>
+                        <strong data-i18n="about.welcome">Welcome to our research group! </strong>
                     </p>
-                    <p class="mb-3">
+                    <p data-i18n="about.p1" class="mb-3">
                         Our group focuses on developing advanced <strong>synchrotron X-ray imaging and spectroscopy techniques</strong> to reveal how energy materials evolve structurally and chemically under realistic operating conditions. By combining cutting-edge synchrotron instrumentation with quantitative imaging and spectroscopy approaches, we aim to uncover the fundamental mechanisms that govern <strong>the performance, degradation, and transformation of batteries and other electrochemical energy systems</strong>. 
                     </p>
                     <div class="collapse" id="moreAbout">
-                    <p class="mb-3">
+                    <p data-i18n="about.p2" class="mb-3">
                         Our research integrates a range of advanced characterization methods, particularly transmission X-ray microscopy (TXM), nano-computed tomography (<strong>nano-CT</strong>), and two- and three-dimensional X-ray absorption near-edge structure <strong>(2D/3D XANES) mapping</strong>. These techniques enable us to visualize and quantify structural, chemical, and electrochemical transformations across multiple length scales, providing new insights into the complex processes that control energy storage and conversion materials. 
                     </p>
-                    <p class="mb-3">
+                    <p data-i18n="about.p3" class="mb-3">
                         Building on extensive expertise in synchrotron instrumentation and beamline development at the Advanced Photon Source (APS), Argonne National Laboratory (ANL), our group is committed to advancing next-generation characterization methodologies while addressing critical challenges in sustainable energy technologies. 
                     </p>
                     </div>
-                    <a class="more-toggle" data-bs-toggle="collapse" href="#moreAbout" role="button" aria-expanded="false" aria-controls="moreAbout"><span class="when-closed">Read more</span><span class="when-open">Show less</span> <i class="fa-solid fa-chevron-down ms-1 small"></i></a>
+                    <a class="more-toggle" data-bs-toggle="collapse" href="#moreAbout" role="button" aria-expanded="false" aria-controls="moreAbout"><span data-i18n="about.more" class="when-closed">Read more</span><span data-i18n="about.less" class="when-open">Show less</span> <i class="fa-solid fa-chevron-down ms-1 small"></i></a>
 
 </div>
             </div>
 
             <div class="row mt-5"><div class="col-lg-10 mx-auto"><div class="join-card">
-                        <h2 class="h5 fw-bold mb-2" style="font-family:'Playfair Display',Georgia,serif;">Join Us</h2>
-                        <p class="mb-3">We are always interested in working with <strong>motivated students, postdoctoral researchers, and collaborators</strong> who share our passion for synchrotron science, advanced characterization, and sustainable energy techniques.</p>
-                        <a href="mailto:wanglg@zju.edu.cn?subject=Prospective%20member%20%2F%20collaboration" class="btn btn-accent btn-sm px-3"><i class="fa-regular fa-envelope me-1"></i> Get in touch</a>
-                        <p class="mt-3 mb-0 small text-muted"><i class="fa-solid fa-location-dot me-2 text-accent"></i>Zijingang campus, Zhejiang University, Hangzhou, China</p>
+                        <h2 data-i18n="join.title" class="h5 fw-bold mb-2" style="font-family:'Playfair Display',Georgia,serif;">Join Us</h2>
+                        <p data-i18n="join.p" class="mb-3">We are always interested in working with <strong>motivated students, postdoctoral researchers, and collaborators</strong> who share our passion for synchrotron science, advanced characterization, and sustainable energy techniques.</p>
+                        <a href="mailto:wanglg@zju.edu.cn?subject=Prospective%20member%20%2F%20collaboration" class="btn btn-accent btn-sm px-3"><i class="fa-regular fa-envelope me-1"></i> <span data-i18n="join.btn">Get in touch</span></a>
+                        <p class="mt-3 mb-0 small text-muted"><i class="fa-solid fa-location-dot me-2 text-accent"></i><span data-i18n="join.loc">Zijingang campus, Zhejiang University, Hangzhou, China</span></p>
                     </div></div></div>
             <!-- End of Showcase Section -->
 
@@ -620,7 +634,7 @@
 
     <section id="news" class="page page-content fade-in">
         <div class="container">
-            <div class="section-head"><h2 class="section-title">Latest News</h2></div>
+            <div class="section-head"><h2 data-i18n="news.title" class="section-title">Latest News</h2></div>
             <div class="row">
                 <div class="col-lg-10 col-xl-8">
                     <div class="news-timeline">
@@ -646,20 +660,20 @@
 -->
                         <div class="news-item">
                             <div class="news-date">Nov 2026</div>
-                            <h5 class="fw-bold text-dark">Congrats to Xueyan on Receiving a Postdoc Research Grant</h5>
-                            <p class="text-muted">Congrats to our postdoctoral researcher, Xueyan, on being awarded a grant from China Postdoctoral Science Foundation.</p>
+                            <h5 data-i18n="news.1.t" class="fw-bold text-dark">Congrats to Xueyan on Receiving a Postdoc Research Grant</h5>
+                            <p data-i18n="news.1.d" class="text-muted">Congrats to our postdoctoral researcher, Xueyan, on being awarded a grant from China Postdoctoral Science Foundation.</p>
                         </div>  
 
                         <div class="news-item">
                             <div class="news-date">Nov 2026</div>
-                            <h5 class="fw-bold text-dark">New Paper Published in <em>Advanced Materials</em></h5>
-                            <p class="text-muted">Congratulations to Jiaxin on the publication of her new paper, “<strong>Dynamic Interfacial S–O Bonding Stabilizes Oxygen Redox through Reversible Electron Confinement</strong>” in Advanced Materials.</p>
+                            <h5 data-i18n="news.2.t" class="fw-bold text-dark">New Paper Published in <em>Advanced Materials</em></h5>
+                            <p data-i18n="news.2.d" class="text-muted">Congratulations to Jiaxin on the publication of her new paper, “<strong>Dynamic Interfacial S–O Bonding Stabilizes Oxygen Redox through Reversible Electron Confinement</strong>” in Advanced Materials.</p>
                         </div>
 
                         <div class="news-item">
                             <div class="news-date">Oct 2026</div>
-                            <h5 class="fw-bold text-dark">New Paper Published in <em>J. Mater. Chem. A</em></h5>
-                            <p class="text-muted">Congratulations to Jiahui on the publication of her first paper, “<strong>Crystal-scale engineering of layered oxide cathodes: structure–property relationships and design principles</strong>” in J. Mater. Chem. A.</p>
+                            <h5 data-i18n="news.3.t" class="fw-bold text-dark">New Paper Published in <em>J. Mater. Chem. A</em></h5>
+                            <p data-i18n="news.3.d" class="text-muted">Congratulations to Jiahui on the publication of her first paper, “<strong>Crystal-scale engineering of layered oxide cathodes: structure–property relationships and design principles</strong>” in J. Mater. Chem. A.</p>
                         </div>
 
                         <div class="news-item">
@@ -667,8 +681,8 @@
                             <div class="row g-3 align-items-start">
                                 
                                 <div class="col-md-8">
-                                    <h5 class="fw-bold text-dark">Recognized Among the World's Top 2% of Scientists</h5>
-                                    <p class="text-muted">We are delighted to share that Dr. Liguang Wang has been included in the world's top 2% scientists list for the third consecutive year, based on the citation impact of the research, as reported in the Stanford-Elsevier database.</p>
+                                    <h5 data-i18n="news.4.t" class="fw-bold text-dark">Recognized Among the World's Top 2% of Scientists</h5>
+                                    <p data-i18n="news.4.d" class="text-muted">We are delighted to share that Dr. Liguang Wang has been included in the world's top 2% scientists list for the third consecutive year, based on the citation impact of the research, as reported in the Stanford-Elsevier database.</p>
                                 </div>
                                 
                                 <div class="col-md-4">
@@ -684,8 +698,8 @@
                             <div class="row g-3 align-items-start">
                                 
                                 <div class="col-md-8">
-                                    <h5 class="fw-bold text-dark">New Paper Published in <em>Photon Science</em></h5>
-                                    <p class="text-muted">Congratulations to Yikang on the publication of his new paper, “<strong>Spatial Mapping of Solid Electrolyte Interphase via Synchrotron Infrared Microspectroscopy</strong>” in Photon Science.</p>
+                                    <h5 data-i18n="news.5.t" class="fw-bold text-dark">New Paper Published in <em>Photon Science</em></h5>
+                                    <p data-i18n="news.5.d" class="text-muted">Congratulations to Yikang on the publication of his new paper, “<strong>Spatial Mapping of Solid Electrolyte Interphase via Synchrotron Infrared Microspectroscopy</strong>” in Photon Science.</p>
                                 </div>
                                 
                                 <div class="col-md-4">
@@ -700,48 +714,48 @@
 
                         <div class="news-item">
                             <div class="news-date">Aug 2026</div>
-                            <h5 class="fw-bold text-dark">Congrats again to Yikang on Receiving an NSFC Grant</h5>
-                            <p class="text-muted">Congratulations to our postdoctoral researcher, Yikang, on being awarded a grant from NSFC.</p>
+                            <h5 data-i18n="news.6.t" class="fw-bold text-dark">Congrats again to Yikang on Receiving an NSFC Grant</h5>
+                            <p data-i18n="news.6.d" class="text-muted">Congratulations to our postdoctoral researcher, Yikang, on being awarded a grant from NSFC.</p>
                         </div>
                         <div class="news-item">
                             <div class="news-date">Jun 2026</div>
-                            <h5 class="fw-bold text-dark">Congrats to Yikang on Receiving a Postdoc Research Grant</h5>
-                            <p class="text-muted">Congrats to our postdoctoral researcher, Yikang, on being awarded a grant from China Postdoctoral Science Foundation.</p>
+                            <h5 data-i18n="news.7.t" class="fw-bold text-dark">Congrats to Yikang on Receiving a Postdoc Research Grant</h5>
+                            <p data-i18n="news.7.d" class="text-muted">Congrats to our postdoctoral researcher, Yikang, on being awarded a grant from China Postdoctoral Science Foundation.</p>
                         </div>                        
                         <div class="news-item">
                             <div class="news-date">Jun 2026</div>
-                            <h5 class="fw-bold text-dark">Granted a Key Program</h5>
-                            <p class="text-muted">We are honored to receive support from the National Key R&amp;D Program of China. This recognition will enable us to further advance our research and in-operando synchrotron characterizations.</p>
+                            <h5 data-i18n="news.8.t" class="fw-bold text-dark">Granted a Key Program</h5>
+                            <p data-i18n="news.8.d" class="text-muted">We are honored to receive support from the National Key R&amp;D Program of China. This recognition will enable us to further advance our research and in-operando synchrotron characterizations.</p>
                         </div>
                         <div class="news-item">
                             <div class="news-date">May 2026</div>
-                            <h5 class="fw-bold text-dark">New Journey Begins</h5>
-                            <p class="text-muted">New Journey.</p>
+                            <h5 data-i18n="news.9.t" class="fw-bold text-dark">New Journey Begins</h5>
+                            <p data-i18n="news.9.d" class="text-muted">New Journey.</p>
                         </div>
                         <div class="news-item">
                             <div class="news-date">Sep 2025</div>
-                            <h5 class="fw-bold text-dark">Congrats again to Xueyan on Receiving Another Research Grant</h5>
-                            <p class="text-muted">Congratulations to our postdoctoral researcher, Xueyan, on securing another research grant from the Zhejiang Province Selected Foundation of China.</p>
+                            <h5 data-i18n="news.10.t" class="fw-bold text-dark">Congrats again to Xueyan on Receiving Another Research Grant</h5>
+                            <p data-i18n="news.10.d" class="text-muted">Congratulations to our postdoctoral researcher, Xueyan, on securing another research grant from the Zhejiang Province Selected Foundation of China.</p>
                         </div>
                         <div class="news-item">
                             <div class="news-date">Aug 2025</div>
-                            <h5 class="fw-bold text-dark">Congrats to Xueyan on Receiving an NSFC Grant</h5>
-                            <p class="text-muted">Congratulations to our postdoctoral researcher, Xueyan, on being awarded a grant from NSFC.</p>
+                            <h5 data-i18n="news.11.t" class="fw-bold text-dark">Congrats to Xueyan on Receiving an NSFC Grant</h5>
+                            <p data-i18n="news.11.d" class="text-muted">Congratulations to our postdoctoral researcher, Xueyan, on being awarded a grant from NSFC.</p>
                         </div>
                         <div class="news-item">
                             <div class="news-date">Jan 2024</div>
-                            <h5 class="fw-bold text-dark">Awarded Zhejiang NSF Outstanding Youth Funding</h5>
-                            <p class="text-muted">We are honored to receive support from the Zhejiang Natural Science Foundation through the Outstanding Youth Program.</p>
+                            <h5 data-i18n="news.12.t" class="fw-bold text-dark">Awarded Zhejiang NSF Outstanding Youth Funding</h5>
+                            <p data-i18n="news.12.d" class="text-muted">We are honored to receive support from the Zhejiang Natural Science Foundation through the Outstanding Youth Program.</p>
                         </div>
                         <div class="news-item">
                             <div class="news-date">Jan 2023</div>
-                            <h5 class="fw-bold text-dark">Awarded an NSFC General Program Grant</h5>
-                            <p class="text-muted">We are pleased to announce that our research has been awarded funding by the National Natural Science Foundation of China.</p>
+                            <h5 data-i18n="news.13.t" class="fw-bold text-dark">Awarded an NSFC General Program Grant</h5>
+                            <p data-i18n="news.13.d" class="text-muted">We are pleased to announce that our research has been awarded funding by the National Natural Science Foundation of China.</p>
                         </div>
                         <div class="news-item">
                             <div class="news-date">Jan 2023</div>
-                            <h5 class="fw-bold text-dark">Officially Launching at ZJU</h5>
-                            <p class="text-muted">Starting...</p>
+                            <h5 data-i18n="news.14.t" class="fw-bold text-dark">Officially Launching at ZJU</h5>
+                            <p data-i18n="news.14.d" class="text-muted">Starting...</p>
                         </div>
 
                     </div>
@@ -752,10 +766,10 @@
 
     <section id="projects" class="page page-content fade-in">
         <div class="container">
-            <div class="section-head"><h2 class="section-title">Research</h2><p class="section-lead">Highlights of our recent work, and the three themes that connect it.</p></div>
+            <div class="section-head"><h2 data-i18n="res.title" class="section-title">Research</h2><p data-i18n="res.lead" class="section-lead">Highlights of our recent work, and the three themes that connect it.</p></div>
             <div class="row mb-5">
                 <div class="col-12">
-                    <h3 class="subhead">Highlights</h3>
+                    <h3 data-i18n="res.hl" class="subhead">Highlights</h3>
                     <div class="showcase-carousel-wrapper">
                         <div id="highlightedWorksCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
                             <div class="carousel-indicators">
@@ -770,8 +784,8 @@
                                 <div class="carousel-item active">
                                     <a href="https://doi.org/10.1038/s41586-022-05238-3" target="_blank" rel="noopener noreferrer" aria-label="Read the Nature paper"><img src="highlight1.jpg" class="d-block showcase-img" alt="Novel Cathode Stabilization Strategy"></a>
                                     <div class="carousel-caption d-none d-md-block carousel-caption-custom">
-                                        <h5 class="fw-bold mb-1"><a href="https://doi.org/10.1038/s41586-022-05238-3" target="_blank" rel="noopener noreferrer" class="text-white text-decoration-none">Novel Cathode Stabilization Strategy — <em>Nature</em></a></h5>
-                                        <p class="small mb-0 text-light">Stabilizing Ni-rich layered cathodes via a coherent perovskite phase strategy. Published in <em>Nature</em>. <a href="https://doi.org/10.1038/s41586-022-05238-3" target="_blank" rel="noopener noreferrer" class="text-white fw-semibold">Read the paper <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i></a></p>
+                                        <h5 class="fw-bold mb-1" data-i18n="hl.1.t"><a href="https://doi.org/10.1038/s41586-022-05238-3" target="_blank" rel="noopener noreferrer" class="text-white text-decoration-none">Novel Cathode Stabilization Strategy — <em>Nature</em></a></h5>
+                                        <p data-i18n="hl.1.d" class="small mb-0 text-light">Stabilizing Ni-rich layered cathodes via a coherent perovskite phase strategy. Published in <em>Nature</em>. <a href="https://doi.org/10.1038/s41586-022-05238-3" target="_blank" rel="noopener noreferrer" class="text-white fw-semibold">Read the paper <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i></a></p>
                                     </div>
                                 </div>
 
@@ -779,8 +793,8 @@
                                 <div class="carousel-item">
                                     <img src="highlight2.jpg" loading="lazy" class="d-block showcase-img" alt="Multimodal Synchrotron Techniques for Battery Materials">
                                     <div class="carousel-caption d-none d-md-block carousel-caption-custom">
-                                        <h5 class="fw-bold mb-1 text-white">Multimodal Synchrotron Techniques for Battery Materials</h5>
-                                        <p class="small mb-0 text-light">Highlighting our advanced studies on probing battery materials via multimodal synchrotron characterization.</p>
+                                        <h5 data-i18n="hl.2.t" class="fw-bold mb-1 text-white">Multimodal Synchrotron Techniques for Battery Materials</h5>
+                                        <p data-i18n="hl.2.d" class="small mb-0 text-light">Highlighting our advanced studies on probing battery materials via multimodal synchrotron characterization.</p>
                                     </div>
                                 </div>
 
@@ -788,8 +802,8 @@
                                 <div class="carousel-item">
                                     <img src="highlight3.jpg" loading="lazy" class="d-block showcase-img" alt="Principles of 2D TXM-XANES Chemical Mapping">
                                     <div class="carousel-caption d-none d-md-block carousel-caption-custom">
-                                        <h5 class="fw-bold mb-1 text-white">Principles of 2D TXM-XANES Chemical Mapping</h5>
-                                        <p class="small mb-0 text-light">Unlocking advanced synchrotron imaging principles for quantitative 2D transmission X-ray microscopy and XANES mapping.</p>
+                                        <h5 data-i18n="hl.3.t" class="fw-bold mb-1 text-white">Principles of 2D TXM-XANES Chemical Mapping</h5>
+                                        <p data-i18n="hl.3.d" class="small mb-0 text-light">Unlocking advanced synchrotron imaging principles for quantitative 2D transmission X-ray microscopy and XANES mapping.</p>
                                     </div>
                                 </div>
 
@@ -797,25 +811,25 @@
                                 <div class="carousel-item">
                                     <img src="highlight4.jpg" loading="lazy" class="d-block showcase-img" alt="In-House Developed Analysis Algorithms">
                                     <div class="carousel-caption d-none d-md-block carousel-caption-custom">
-                                        <h5 class="fw-bold mb-1 text-white">In-House Developed Analysis Algorithms</h5>
-                                        <p class="small mb-0 text-light">Advanced characterization tools empowered by custom automated algorithms and machine learning.</p>
+                                        <h5 data-i18n="hl.4.t" class="fw-bold mb-1 text-white">In-House Developed Analysis Algorithms</h5>
+                                        <p data-i18n="hl.4.d" class="small mb-0 text-light">Advanced characterization tools empowered by custom automated algorithms and machine learning.</p>
                                     </div>
                                 </div>
 
                             </div>
                             <button class="carousel-control-prev" type="button" data-bs-target="#highlightedWorksCarousel" data-bs-slide="prev">
                                 <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                                <span class="visually-hidden">Previous</span>
+                                <span data-i18n="car.prev" class="visually-hidden">Previous</span>
                             </button>
                             <button class="carousel-control-next" type="button" data-bs-target="#highlightedWorksCarousel" data-bs-slide="next">
                                 <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                                <span class="visually-hidden">Next</span>
+                                <span data-i18n="car.next" class="visually-hidden">Next</span>
                             </button>
                         </div>
                     </div>
                 </div>
             </div>
-            <h3 class="subhead">Research Directions</h3>
+            <h3 data-i18n="res.dir" class="subhead">Research Directions</h3>
             <div class="row g-4 mt-2">
                 <div class="col-md-6 col-lg-4">
                     <div class="project-card">
@@ -823,9 +837,9 @@
                             <img src="project1.jpg" class="project-img" loading="lazy" alt="Layered oxide cathode materials">
                         </div>
                         <div class="project-body">
-                            <h4 class="project-title">Cathode Materials</h4>
-                            <p class="text-muted small">We explore the structural and chemical evolution of high-energy-density layered oxide cathodes, including Ni-rich and Li- and Mn-rich materials, to reveal the fundamental mechanisms controlling energy density, degradation, and lifetime.</p>
-                            <a href="#publications" class="project-link" data-pub-search="cathode">Related publications <i class="fa-solid fa-arrow-right ms-1"></i></a>
+                            <h4 data-i18n="proj.1.t" class="project-title">Cathode Materials</h4>
+                            <p data-i18n="proj.1.d" class="text-muted small">We explore the structural and chemical evolution of high-energy-density layered oxide cathodes, including Ni-rich and Li- and Mn-rich materials, to reveal the fundamental mechanisms controlling energy density, degradation, and lifetime.</p>
+                            <a href="#publications" class="project-link" data-pub-search="cathode"><span data-i18n="proj.1.l">Related publications</span> <i class="fa-solid fa-arrow-right ms-1"></i></a>
                         </div>
                     </div>
                 </div>
@@ -835,9 +849,9 @@
                             <img src="project2.jpg" class="project-img" loading="lazy" alt="Solid-state battery interfaces">
                         </div>
                         <div class="project-body">
-                            <h4 class="project-title">Solid-State Batteries</h4>
-                            <p class="text-muted small">We investigate interfacial phenomena, device architectures, and degradation pathways in solid-state batteries through advanced characterization approaches to accelerate the development of next-generation energy storage technologies.</p>
-                            <a href="#publications" class="project-link" data-pub-search="solid">Related publications <i class="fa-solid fa-arrow-right ms-1"></i></a>
+                            <h4 data-i18n="proj.2.t" class="project-title">Solid-State Batteries</h4>
+                            <p data-i18n="proj.2.d" class="text-muted small">We investigate interfacial phenomena, device architectures, and degradation pathways in solid-state batteries through advanced characterization approaches to accelerate the development of next-generation energy storage technologies.</p>
+                            <a href="#publications" class="project-link" data-pub-search="solid"><span data-i18n="proj.2.l">Related publications</span> <i class="fa-solid fa-arrow-right ms-1"></i></a>
                         </div>
                     </div>
                 </div>
@@ -847,9 +861,9 @@
                             <img src="project3.jpg" class="project-img" loading="lazy" alt="Synchrotron imaging and analysis tools">
                         </div>
                         <div class="project-body">
-                            <h4 class="project-title">Synchrotron Techniques</h4>
-                            <p class="text-muted small">We create next-generation synchrotron characterization tools by combining advanced X-ray methodologies with self-developed algorithms and machine learning for automated discovery of materials processes across multiple length scales.</p>
-                            <a href="#publications" class="project-link" data-pub-search="">All publications <i class="fa-solid fa-arrow-right ms-1"></i></a>
+                            <h4 data-i18n="proj.3.t" class="project-title">Synchrotron Techniques</h4>
+                            <p data-i18n="proj.3.d" class="text-muted small">We create next-generation synchrotron characterization tools by combining advanced X-ray methodologies with self-developed algorithms and machine learning for automated discovery of materials processes across multiple length scales.</p>
+                            <a href="#publications" class="project-link" data-pub-search=""><span data-i18n="proj.3.l">All publications</span> <i class="fa-solid fa-arrow-right ms-1"></i></a>
                         </div>
                     </div>
                 </div>
@@ -859,21 +873,21 @@
 
     <section id="publications" class="page page-content fade-in">
         <div class="container">
-            <div class="section-head"><h2 class="section-title">Publications</h2></div>
+            <div class="section-head"><h2 data-i18n="pub.title" class="section-title">Publications</h2></div>
             
             <div class="pub-toolbar">
                 <div class="row g-2 align-items-center">
                     <div class="col-12 col-md">
                         <div class="input-group">
                             <span class="input-group-text bg-white"><i class="fa-solid fa-magnifying-glass text-muted"></i></span>
-                            <input id="pubSearch" type="search" class="form-control" placeholder="Search title, author, or journal…" aria-label="Search publications">
+                            <input id="pubSearch" type="search" class="form-control" placeholder="Search title, author, or journal…" data-i18n-placeholder="pub.search" aria-label="Search publications" data-i18n-aria="aria.search">
                         </div>
                     </div>
-                    <div class="col-7 col-md-auto"><select id="yearSelect" class="form-select" aria-label="Filter by year"><option value="all">All years</option></select></div>
+                    <div class="col-7 col-md-auto"><select id="yearSelect" class="form-select" aria-label="Filter by year" data-i18n-aria="aria.year"><option value="all" data-i18n="pub.all">All years</option></select></div>
                     <div class="col-5 col-md-auto text-end"><span id="pubCount" class="small text-muted" aria-live="polite"></span></div>
                 </div>
             </div>
-            <p id="pubEmpty" class="text-muted text-center py-5" hidden>No publications match your search.</p>
+            <p data-i18n="pub.empty" id="pubEmpty" class="text-muted text-center py-5" hidden>No publications match your search.</p>
 
             <div class="row mt-2">
                 <div class="col-lg-12">
@@ -1902,15 +1916,15 @@
 
     <section id="team" class="page page-content fade-in">
         <div class="container">
-            <div class="section-head"><h2 class="section-title">Research Team</h2><p class="section-lead">Researchers and students of the Xplore-energy Lab.</p></div>
+            <div class="section-head"><h2 data-i18n="team.title" class="section-title">Research Team</h2><p data-i18n="team.lead" class="section-lead">Researchers and students of the Xplore-energy Lab.</p></div>
             <div class="team-group">
-                <h3 class="group-title">Principal Investigator</h3>
+                <h3 data-i18n="team.g1" class="group-title">Principal Investigator</h3>
                 <div class="row g-4">
                     <div class="col-6 col-md-4 col-lg-3"><div class="team-card"><div class="team-img-wrapper"><img src="profile.jpg" loading="lazy" class="team-avatar" alt="Dr. Liguang Wang"></div><div class="team-info"><h4 class="team-name">Dr. Liguang Wang</h4><p class="text-accent fw-semibold mb-1">Professor</p><p class="text-muted small mb-0">Principal Investigator</p></div></div></div>
                 </div>
             </div>
             <div class="team-group">
-                <h3 class="group-title">Postdoctoral Researchers</h3>
+                <h3 data-i18n="team.g2" class="group-title">Postdoctoral Researchers</h3>
                 <div class="row g-4">
                     <div class="col-6 col-md-4 col-lg-3"><div class="team-card"><div class="team-img-wrapper"><img src="yuyikang.jpg" loading="lazy" class="team-avatar" alt="Dr. Yikang Yu"></div><div class="team-info"><h4 class="team-name">Dr. Yikang Yu</h4><p class="text-accent fw-semibold mb-1">Postdoc</p><p class="text-muted small mb-0">Anode &amp; Electrolyte</p></div></div></div>
                     <div class="col-6 col-md-4 col-lg-3"><div class="team-card"><div class="team-img-wrapper"><img src="xueyan.jpg" loading="lazy" class="team-avatar" alt="Dr. Xueyan Zhang"></div><div class="team-info"><h4 class="team-name">Dr. Xueyan Zhang</h4><p class="text-accent fw-semibold mb-1">Postdoc</p><p class="text-muted small mb-0">Solid-state battery &amp; NMR</p></div></div></div>
@@ -1919,7 +1933,7 @@
                 </div>
             </div>
             <div class="team-group">
-                <h3 class="group-title">Ph.D. Students</h3>
+                <h3 data-i18n="team.g3" class="group-title">Ph.D. Students</h3>
                 <div class="row g-4">
                     <div class="col-6 col-md-4 col-lg-3"><div class="team-card"><div class="team-img-wrapper"><img src="zhuruichen.jpg" loading="lazy" class="team-avatar" alt="Ruichen Zhu"></div><div class="team-info"><h4 class="team-name">Ruichen Zhu</h4><p class="text-accent fw-semibold mb-1">Ph.D. Student 2024</p><p class="text-muted small mb-0">TXM &amp; AI</p></div></div></div>
                     <div class="col-6 col-md-4 col-lg-3"><div class="team-card"><div class="team-img-wrapper"><img src="guojiayao.jpg" loading="lazy" class="team-avatar" alt="Jiayao Guo"></div><div class="team-info"><h4 class="team-name">Jiayao Guo</h4><p class="text-accent fw-semibold mb-1">Ph.D. Student 2025</p><p class="text-muted small mb-0">Crystal growth &amp; Diffraction (imaging)</p></div></div></div>
@@ -1927,7 +1941,7 @@
                 </div>
             </div>
             <div class="team-group">
-                <h3 class="group-title">M.S. Students</h3>
+                <h3 data-i18n="team.g4" class="group-title">M.S. Students</h3>
                 <div class="row g-4">
                     <div class="col-6 col-md-4 col-lg-3"><div class="team-card"><div class="team-img-wrapper"><img src="xujiahui.jpg" loading="lazy" class="team-avatar" alt="Jiahui Xu"></div><div class="team-info"><h4 class="team-name">Jiahui Xu</h4><p class="text-accent fw-semibold mb-1">M.S. Student 2024</p><p class="text-muted small mb-0">LiNiO2 &amp; Diffraction (imaging)</p></div></div></div>
                     <div class="col-6 col-md-4 col-lg-3"><div class="team-card"><div class="team-img-wrapper"><img src="wangdi.jpg" loading="lazy" class="team-avatar" alt="Di Wang"></div><div class="team-info"><h4 class="team-name">Di Wang</h4><p class="text-accent fw-semibold mb-1">M.S. Student 2025</p><p class="text-muted small mb-0">Solid-state battery &amp; Spectroscopy</p></div></div></div>
@@ -1935,27 +1949,27 @@
                 </div>
             </div>
             <div class="team-group">
-                <h3 class="group-title">Undergraduate Students</h3>
+                <h3 data-i18n="team.g5" class="group-title">Undergraduate Students</h3>
                 <div class="row g-4">
                     <div class="col-6 col-md-4 col-lg-3"><div class="team-card"><div class="team-img-wrapper"><img src="yixiaohui.jpg" loading="lazy" class="team-avatar" alt="Xiaohui Yi"></div><div class="team-info"><h4 class="team-name">Xiaohui Yi</h4><p class="text-accent fw-semibold mb-1">Undergraduate Student</p></div></div></div>
                     <div class="col-6 col-md-4 col-lg-3"><div class="team-card"><div class="team-img-wrapper"><img src="yixiaohui.jpg" loading="lazy" class="team-avatar" alt="Zuohua Zhang"></div><div class="team-info"><h4 class="team-name">Zuohua Zhang</h4><p class="text-accent fw-semibold mb-1">Undergraduate Student</p></div></div></div>
                 </div>
             </div>
-            <div class="join-card mt-2"><strong>Interested in joining?</strong> We welcome prospective students, postdocs, and collaborators. <a href="mailto:wanglg@zju.edu.cn?subject=Prospective%20member%20%2F%20collaboration">Email Dr. Wang</a>.</div>
+            <div class="join-card mt-2" data-i18n="team.join"><strong>Interested in joining?</strong> We welcome prospective students, postdocs, and collaborators. <a href="mailto:wanglg@zju.edu.cn?subject=Prospective%20member%20%2F%20collaboration">Email Dr. Wang</a>.</div>
         </div>
     </section>
     </main>
 
     <footer>
         <div class="container text-center text-muted">
-            <p class="mb-1">&copy; 2026 Xplore-energy Lab. All rights reserved.</p>
-            <p class="small text-secondary mb-2">College of Chemical and Biological Engineering • Zhejiang University</p>
-            <p id="visitors" class="small text-secondary mb-0"><i class="fa-regular fa-eye me-1"></i> Visitors: <span id="busuanzi_value_site_pv"></span></p>
+            <p data-i18n="foot.c" class="mb-1">&copy; 2026 Xplore-energy Lab. All rights reserved.</p>
+            <p data-i18n="foot.a" class="small text-secondary mb-2">College of Chemical and Biological Engineering • Zhejiang University</p>
+            <p id="visitors" class="small text-secondary mb-0"><i class="fa-regular fa-eye me-1"></i> <span data-i18n="foot.v">Visitors:</span> <span id="busuanzi_value_site_pv"></span></p>
             <script src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" async></script>
         </div>
     </footer>
 
-    <button id="toTop" type="button" aria-label="Back to top"><i class="fa-solid fa-chevron-up"></i></button>
+    <button id="toTop" type="button" aria-label="Back to top" data-i18n-aria="aria.top"><i class="fa-solid fa-chevron-up"></i></button>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
@@ -1964,8 +1978,191 @@
         var $ = function (s, r) { return (r || document).querySelector(s); };
         var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
         var pages = $$('.page'), ids = pages.map(function (p) { return p.id; });
-        var titles = { about: '', news: 'News · ', projects: 'Research · ', publications: 'Publications · ', team: 'Team · ' };
-        var BASE = 'Liguang Wang | Xplore-energy Lab';
+        /* ================= Language switch (English / 中文) =================
+           English text stays in the HTML (it is the default and is saved on load).
+           Chinese text lives in ZH below, keyed by each element's data-i18n attribute. */
+        var curId = 'about', lang = 'en', newsBtn = null, newsN = 0;
+        var BASE = { en: 'Liguang Wang | Xplore-energy Lab', zh: '王利光 | Xplore-energy Lab' };
+        var TITLES = {
+            en: { about: '', news: 'News · ', projects: 'Research · ', publications: 'Publications · ', team: 'Team · ' },
+            zh: { about: '', news: '新闻 · ', projects: '研究 · ', publications: '论文 · ', team: '团队 · ' }
+        };
+        var DESC_ZH = '浙江大学 Xplore-energy Lab：面向电池与能源材料的同步辐射 X 射线成像与谱学（TXM、nano-CT、XANES）。';
+        var UI = {
+            en: { count: function (s, n) { return s + ' of ' + n + ' papers'; }, moreNews: function (n) { return 'Show earlier news (' + n + ')'; } },
+            zh: { count: function (s, n) { return '显示 ' + s + ' / ' + n + ' 篇论文'; }, moreNews: function (n) { return '显示更早的新闻（' + n + '）'; } }
+        };
+        function ui(k) { return UI[lang][k].apply(null, Array.prototype.slice.call(arguments, 1)); }
+        var MONTHS = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12 };
+        var ZH = {
+            "nav.about": "关于",
+            "nav.news": "新闻",
+            "nav.projects": "研究",
+            "nav.publications": "论文",
+            "nav.team": "团队",
+            "skip": "跳转到主要内容",
+            "aria.toggle": "切换导航菜单",
+            "aria.search": "搜索论文",
+            "aria.year": "按年份筛选",
+            "aria.top": "返回顶部",
+            "pub.search": "搜索标题、作者或期刊…",
+            "about.univ": "浙江大学",
+            "about.name": "王利光 (Liguang Wang)",
+            "about.lead": "研究员 • 课题组长 • 电池材料与同步辐射表征",
+            "chip.1": "成像技术（2D/3D TXM-XANES、CT、BCDI）",
+            "chip.2": "衍射与谱学",
+            "chip.3": "正极材料",
+            "chip.4": "固态电池",
+            "chip.5": "机器学习",
+            "about.welcome": "欢迎来到我们的课题组！",
+            "about.p1": "我们课题组致力于发展先进的<strong>同步辐射X射线成像与谱学技术</strong>，揭示能源材料在真实工作条件下的结构与化学演变。通过将前沿的同步辐射装置与定量成像和谱学方法相结合，我们力求阐明决定<strong>电池及其他电化学能源体系的性能、衰减与转变</strong>的基本机制。",
+            "about.p2": "我们的研究整合了多种先进表征方法，特别是透射X射线显微术（TXM）、纳米计算机断层扫描（<strong>nano-CT</strong>），以及二维和三维X射线吸收近边结构（<strong>2D/3D XANES）成像</strong>。这些技术使我们能够在多个尺度上可视化并定量分析结构、化学与电化学转变，为理解控制储能与能量转换材料的复杂过程提供新的认识。",
+            "about.p3": "依托在美国阿贡国家实验室（ANL）先进光子源（APS）同步辐射仪器与光束线建设方面积累的丰富经验，我们致力于发展新一代表征方法，并应对可持续能源技术中的关键挑战。",
+            "about.more": "展开阅读",
+            "about.less": "收起",
+            "btn.email": "邮箱",
+            "btn.scholar": "谷歌学术",
+            "btn.home": "个人主页",
+            "join.title": "加入我们",
+            "join.p": "我们始终欢迎对同步辐射技术、先进表征和可持续能源技术充满热情的<strong>优秀学生、博士后研究人员和合作者</strong>加入。",
+            "join.btn": "联系我们",
+            "join.loc": "浙江大学紫金港校区，中国·杭州",
+            "news.title": "最新新闻",
+            "news.1.t": "祝贺雪艳获得博士后科学基金资助",
+            "news.1.d": "祝贺课题组博士后张雪艳博士获得中国博士后面上基金资助。",
+            "news.2.t": "论文发表于 <em>Advanced Materials</em>",
+            "news.2.d": "祝贺佳昕的新论文“<strong>Dynamic Interfacial S–O Bonding Stabilizes Oxygen Redox through Reversible Electron Confinement</strong>”发表于 Advanced Materials。",
+            "news.3.t": "论文发表于 <em>J. Mater. Chem. A</em>",
+            "news.3.d": "祝贺嘉慧的第一篇论文“<strong>Crystal-scale engineering of layered oxide cathodes: structure–property relationships and design principles</strong>”发表于 J. Mater. Chem. A。",
+            "news.4.t": "入选全球前 2% 顶尖科学家",
+            "news.4.d": "我们很高兴地宣布，王利光教授连续第三年入选全球前 2% 顶尖科学家榜单（基于斯坦福大学–爱思唯尔发布榜单）。",
+            "news.5.t": "论文发表于 <em>Photon Science</em>",
+            "news.5.d": "祝贺祎康的新论文“<strong>Spatial Mapping of Solid Electrolyte Interphase via Synchrotron Infrared Microspectroscopy</strong>”发表于 Photon Science。",
+            "news.6.t": "再次祝贺祎康获得国家自然科学基金资助",
+            "news.6.d": "祝贺课题组博士后俞祎康获得国家自然科学基金（NSFC）青C资助。",
+            "news.7.t": "祝贺祎康获得博士后面上基金资助",
+            "news.7.d": "祝贺课题组博士后俞祎康获得中国博士后面上基金资助。",
+            "news.8.t": "获批国家重点研发计划项目",
+            "news.8.d": "我们很荣幸牵头获得国家重点研发计划青年科学见项目。这将使我们能够进一步推进研究与原位同步辐射表征工作。",
+            "news.9.t": "新征程开启",
+            "news.9.d": "新的征程。",
+            "news.10.t": "再次祝贺雪艳获得浙江省特别资助",
+            "news.10.d": "祝贺课题组博士后张雪艳获得浙江省博士后择优资助。",
+            "news.11.t": "祝贺雪艳获得国家自然科学基金资助",
+            "news.11.d": "祝贺课题组博士后张雪艳获得国家自然科学基金（NSFC）青C资助。",
+            "news.12.t": "获浙江省自然科学基金杰出青年项目资助",
+            "news.12.d": "我们很荣幸获得浙江省自然科学基金杰出青年项目的支持。",
+            "news.13.t": "获批国家自然科学基金面上项目",
+            "news.13.d": "我们很高兴地宣布，我们的研究获得了国家自然科学基金的资助。",
+            "news.14.t": "正式入驻浙江大学",
+            "news.14.d": "开始了……",
+            "res.title": "研究",
+            "res.lead": "展示我们近期的代表性工作，以及贯穿其中的三大研究主题。",
+            "res.hl": "代表性成果",
+            "res.dir": "研究方向",
+            "hl.1.t": "<a href=\"https://doi.org/10.1038/s41586-022-05238-3\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-white text-decoration-none\">新型正极稳定化策略 — <em>Nature</em></a>",
+            "hl.1.d": "通过相干钙钛矿相策略稳定富镍层状正极，发表于 <em>Nature</em>。 <a href=\"https://doi.org/10.1038/s41586-022-05238-3\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-white fw-semibold\">阅读论文 <i class=\"fa-solid fa-arrow-up-right-from-square ms-1\"></i></a>",
+            "hl.2.t": "面向电池材料的多模态同步辐射技术",
+            "hl.2.d": "重点展示我们利用多模态同步辐射表征探测电池材料的先进研究。",
+            "hl.3.t": "二维 TXM-XANES 化学成像原理",
+            "hl.3.d": "阐释用于定量二维透射 X 射线显微术与 XANES 成像的先进同步辐射成像原理。",
+            "hl.4.t": "自主开发的分析算法",
+            "hl.4.d": "由自主开发的自动化算法与机器学习赋能的先进表征工具。",
+            "car.prev": "上一张",
+            "car.next": "下一张",
+            "proj.1.t": "正极材料",
+            "proj.1.d": "我们研究高能量密度层状氧化物正极（包括富镍及富锂锰基材料）的结构与化学演变，揭示控制能量密度、衰减与寿命的基本机制。",
+            "proj.1.l": "相关论文",
+            "proj.2.t": "固态电池",
+            "proj.2.d": "我们通过先进的表征手段研究固态电池中的界面现象、器件结构与衰减路径，以加速下一代储能技术的发展。",
+            "proj.2.l": "相关论文",
+            "proj.3.t": "同步辐射技术",
+            "proj.3.d": "我们将先进的 X 射线方法与自主开发的算法和机器学习相结合，构建新一代同步辐射表征工具，用于跨多尺度自动发现材料过程。",
+            "proj.3.l": "全部论文",
+            "pub.title": "发表论文",
+            "pub.all": "全部年份",
+            "pub.empty": "没有符合搜索条件的论文。",
+            "team.title": "研究团队",
+            "team.lead": "Xplore-energy Lab组员。",
+            "team.g1": "课题组负责人",
+            "team.g2": "博士后",
+            "team.g3": "博士研究生",
+            "team.g4": "硕士研究生",
+            "team.g5": "本科生",
+            "team.join": "<strong>有意加入我们？</strong> 我们欢迎有意向的学生、博士后和合作者。<a href=\"mailto:wanglg@zju.edu.cn?subject=Prospective%20member%20%2F%20collaboration\">邮件联系王老师</a>。",
+            "foot.c": "&copy; 2026 Xplore-energy Lab. 保留所有权利。",
+            "foot.a": "浙江大学 • 化学工程与生物工程学院",
+            "foot.v": "访问量："
+};
+        var TEAM_ZH = {
+            "Professor": "研究员",
+            "Principal Investigator": "课题组长",
+            "Postdoc": "博士后",
+            "Undergraduate Student": "本科生",
+            "Ph.D. Student 2024": "2024 级博士研究生",
+            "Ph.D. Student 2025": "2025 级博士研究生",
+            "Ph.D. Student 2026": "2026 级博士研究生",
+            "M.S. Student 2024": "2024 级硕士研究生",
+            "M.S. Student 2025": "2025 级硕士研究生",
+            "M.S. Student 2026": "2026 级硕士研究生",
+            "Anode & Electrolyte": "负极与电解液",
+            "Solid-state battery & NMR": "固态电池与核磁共振",
+            "Cathode materials": "正极材料",
+            "Solid-state battery": "固态电池",
+            "TXM & AI": "TXM 与人工智能",
+            "Crystal growth & Diffraction (imaging)": "晶体生长与衍射（成像）",
+            "Cathode": "正极",
+            "LiNiO2 & Diffraction (imaging)": "LiNiO2 与衍射（成像）",
+            "Solid-state battery & Spectroscopy": "固态电池与谱学",
+            "Li- and Mn-rich cathode & TXM": "富锂锰基正极与 TXM",
+
+};
+        function setTitle() { document.title = TITLES[lang][curId] + BASE[lang]; }
+        function initLang() {
+            var p = null, s = null;
+            try { p = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+            try { s = localStorage.getItem('lang'); } catch (e) {}
+            if (p === 'zh' || p === 'en') return p;
+            if (s === 'zh' || s === 'en') return s;
+            return /^zh/i.test(navigator.language || '') ? 'zh' : 'en';   /* change to  return 'en';  to always start in English */
+        }
+        function setLang(l, init) {
+            lang = l;
+            var zh = l === 'zh';
+            document.documentElement.lang = zh ? 'zh-CN' : 'en';
+            $$('[data-i18n]').forEach(function (e) {
+                if (e._en === undefined) e._en = e.innerHTML;
+                var z = ZH[e.getAttribute('data-i18n')];
+                e.innerHTML = (zh && z !== undefined) ? z : e._en;
+            });
+            $$('.team-info p').forEach(function (e) {
+                if (e._en === undefined) e._en = e.textContent.trim();
+                e.textContent = (zh && TEAM_ZH[e._en]) ? TEAM_ZH[e._en] : e._en;
+            });
+            $$('.news-date').forEach(function (e) {
+                if (e._en === undefined) e._en = e.textContent.trim();
+                var m = /^([A-Za-z]{3}) (\d{4})$/.exec(e._en);
+                e.textContent = (zh && m && MONTHS[m[1]]) ? m[2] + '年' + MONTHS[m[1]] + '月' : e._en;
+            });
+            $$('[data-i18n-aria]').forEach(function (e) {
+                if (e._en === undefined) e._en = e.getAttribute('aria-label');
+                var z = ZH[e.getAttribute('data-i18n-aria')];
+                e.setAttribute('aria-label', (zh && z) ? z : e._en);
+            });
+            $$('[data-i18n-placeholder]').forEach(function (e) {
+                if (e._en === undefined) e._en = e.getAttribute('placeholder');
+                var z = ZH[e.getAttribute('data-i18n-placeholder')];
+                e.setAttribute('placeholder', (zh && z) ? z : e._en);
+            });
+            var md = $('meta[name="description"]');
+            if (md) { if (md._en === undefined) md._en = md.getAttribute('content'); md.setAttribute('content', zh ? DESC_ZH : md._en); }
+            var tg = $('#langToggle'); if (tg) tg.setAttribute('data-lang', l);
+            if (newsBtn) newsBtn.textContent = ui('moreNews', newsN);
+            setTitle(); filter();
+            if (!init) { try { localStorage.setItem('lang', l); } catch (e) {} }
+        }
+        var langBtn = $('#langToggle');
+        if (langBtn) langBtn.addEventListener('click', function () { setLang(lang === 'en' ? 'zh' : 'en'); });
 
         /* ---- Hash router ---- */
         function route() {
@@ -1981,7 +2178,7 @@
                 a.classList.toggle('active', on);
                 if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
             });
-            document.title = titles[id] + BASE;
+            curId = id; setTitle();
             var nav = $('#navbarNav');
             if (nav && nav.classList.contains('show') && window.bootstrap) bootstrap.Collapse.getOrCreateInstance(nav).hide();
             window.scrollTo({ top: 0, behavior: 'instant' });
@@ -2006,7 +2203,7 @@
                 });
                 s.hidden = !n; $('.year-count', s).textContent = n; shown += n;
             });
-            cnt.textContent = shown + ' of ' + cards.length + ' papers';
+            cnt.textContent = ui('count', shown, cards.length);
             empty.hidden = shown > 0;
         }
         q.addEventListener('input', filter); sel.addEventListener('change', filter);
@@ -2021,8 +2218,8 @@
             extra.forEach(function (i) { i.hidden = true; });
             var btn = document.createElement('button');
             btn.type = 'button'; btn.className = 'btn btn-outline-secondary btn-sm news-extra-btn';
-            btn.textContent = 'Show earlier news (' + extra.length + ')';
-            btn.addEventListener('click', function () { extra.forEach(function (i) { i.hidden = false; }); btn.remove(); });
+            btn.textContent = ui('moreNews', extra.length); newsBtn = btn; newsN = extra.length;
+            btn.addEventListener('click', function () { extra.forEach(function (i) { i.hidden = false; }); btn.remove(); newsBtn = null; });
             $('.news-timeline').insertAdjacentElement('afterend', btn);
         }
 
@@ -2041,7 +2238,7 @@
         window.addEventListener('hashchange', route);
         window.addEventListener('resize', setNavHeight);
         window.addEventListener('load', setNavHeight);
-        filter(); setNavHeight(); route();
+        filter(); setNavHeight(); setLang(initLang(), true); route();
     })();
     </script>
     
