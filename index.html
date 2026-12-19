@@ -2094,6 +2094,23 @@
             "foot.a": "浙江大学 • 化学工程与生物工程学院",
             "foot.v": "访问量："
 };
+        /* Chinese names for the Team page. Type the Chinese name between the quotes;
+           an empty "" keeps the English name in the Chinese version. */
+        var NAME_ZH = {
+            "Dr. Liguang Wang": "王利光",
+            "Dr. Yikang Yu": "俞祎康",
+            "Dr. Xueyan Zhang": "张雪艳",
+            "Dr. Xiaopeng Li": "李晓鹏",
+            "Dr. Jianwen Ge": "葛建文",
+            "Ruichen Zhu": "朱睿琛",
+            "Jiayao Guo": "郭佳瑶",
+            "Hanlin Wang": "王瀚霖",
+            "Jiahui Xu": "徐嘉慧",
+            "Di Wang": "汪棣",
+            "Xiuyu Chen": "陈修羽",
+            "Xiaohui Yi": "易晓慧",
+            "Zuohua Zhang": "张祚华"
+        };
         var TEAM_ZH = {
             "Professor": "研究员",
             "Principal Investigator": "课题组长",
@@ -2138,6 +2155,10 @@
             $$('.team-info p').forEach(function (e) {
                 if (e._en === undefined) e._en = e.textContent.trim();
                 e.textContent = (zh && TEAM_ZH[e._en]) ? TEAM_ZH[e._en] : e._en;
+            });
+            $$('.team-name').forEach(function (e) {
+                if (e._en === undefined) e._en = e.textContent.trim();
+                e.textContent = (zh && NAME_ZH[e._en]) ? NAME_ZH[e._en] : e._en;
             });
             $$('.news-date').forEach(function (e) {
                 if (e._en === undefined) e._en = e.textContent.trim();
